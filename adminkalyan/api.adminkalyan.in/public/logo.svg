@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient Definition -->
+  <defs>
+    <linearGradient id="goldGradient" x1="256" y1="100" x2="256" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD700" />
+      <stop offset="50%" stop-color="#DAA520" />
+      <stop offset="100%" stop-color="#B8860B" />
+    </linearGradient>
+    <radialGradient id="coinShine" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 120) rotate(90) scale(150)">
+       <stop offset="0%" stop-color="#FFFFE0" stop-opacity="0.8" />
+       <stop offset="100%" stop-color="#FFD700" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Pot Body -->
+  <path d="M156 180 C100 220, 100 320, 156 380 C180 410, 332 410, 356 380 C412 320, 412 220, 356 180 Z" fill="url(#goldGradient)" stroke="#8B4513" stroke-width="4"/>
+  <ellipse cx="256" cy="180" rx="100" ry="20" fill="#DAA520" stroke="#8B4513" stroke-width="2"/>
+  
+  <!-- Pot Rim -->
+  <path d="M140 160 Q256 200 372 160 L380 140 Q256 180 132 140 Z" fill="#B8860B" />
+
+  <!-- Gold Coins Overflowing -->
+  <circle cx="200" cy="140" r="15" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+  <circle cx="230" cy="120" r="15" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+  <circle cx="260" cy="130" r="15" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+  <circle cx="290" cy="115" r="15" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+  <circle cx="320" cy="135" r="15" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+  <circle cx="256" cy="100" r="18" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+
+  <!-- Logo Text inside pot (Optional, usually better outside) -->
+  <!-- Shine Effect -->
+  <ellipse cx="220" cy="220" rx="30" ry="50" fill="url(#coinShine)" transform="rotate(-30 220 220)" />
+</svg>

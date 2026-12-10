@@ -1,0 +1,17 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/assets/fonts/Rubik/Rubik-Bold.ttf",
+      "sha1": "d04bacd3927e346c4455c0a2d427de53b7f5b282"
+    },
+    {
+      "path": "src/assets/fonts/Rubik/Rubik-Medium.ttf",
+      "sha1": "59cf22fda5c9969f2813cf56c1bfcdf2287b8bdf"
+    },
+    {
+      "path": "src/assets/fonts/Rubik/Rubik-Regular.ttf",
+      "sha1": "3e9234c2d3a05e6177c9f50a2196b315a3716d10"
+    }
+  ]
+}

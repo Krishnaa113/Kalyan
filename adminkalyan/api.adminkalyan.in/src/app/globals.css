@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f9f9f9;
+  --foreground: #242934;
+  --brand-blue: #0a70f2;
+  --table-blue: #0878dc;
+  --sidebar-accent: #9a16ca;
+  --drawer-header: #2a3042;
+}
+
+body {
+  background-color: #f9f9f9;
+  color: #242934;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  overflow-x: hidden;
+}
+
+/* Custom thin scrollbars matching reference */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #cccfd5;
+  border-radius: 4px;
+}
+
+/* Right-side slide-over modal matching .modal_right_side */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.25s ease-out forwards;
+}
+
+/* DataTable reference styling */
+.ref-card {
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 0.75rem 1.5rem rgba(18, 38, 63, 0.03);
+  border: 1px solid #eff2f7;
+}
+
+.ref-table thead {
+  background-color: #0878dc;
+  color: #ffffff;
+}
+
+.ref-table thead th {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 10px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ref-table tbody td {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #374151;
+  vertical-align: middle;
+  border-bottom: 1px solid #eff2f7;
+}
+
+.ref-table tbody tr:nth-child(odd) {
+  background-color: #fbf7fb;
+}
+
+.ref-table tbody tr:hover {
+  background-color: #f3f6fc;
+}
+
+.btn-xs {
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  border-radius: 4px;
+}
+
+/* Sidebar font */
+.font-poppins {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+}
