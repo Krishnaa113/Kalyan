@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KalyanBoss Backend</title>
+  <link rel="icon" type="image/svg+xml" href="/kalyanbossbackend.svg">
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Raleway:300');
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      background: #0a0f1f;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    main {
+      position: relative;
+      top: 0;
+      left: 0;
+    }
+
+    main h1 {
+      font-weight: lighter;
+      text-align: center;
+      margin-top: 50px;
+      color: #00e6ff;
+      text-shadow: 0 0 8px #00e6ff, 0 0 15px #00e6ff;
+      position: fixed;
+      width: 320px;
+      height: 100px;
+      top: 50%;
+      left: 50%;
+      margin-left: -160px;
+      margin-top: -170px;
+      font-size: 32px;
+      letter-spacing: 2px;
+    }
+
+    main span {
+      background: #00ff99;
+      width: 12px;
+      height: 12px;
+      border-radius: 100%;
+      display: inline-block;
+      vertical-align: middle;
+      box-shadow: 0 0 6px #00ff99, 0 0 12px #00ff99;
+    }
+
+    section {
+      position: fixed;
+      width: 250px;
+      height: 250px;
+      top: 50%;
+      left: 50%;
+      margin-left: -125px;
+      margin-top: -125px;
+    }
+
+    section aside {
+      background: #111a2e;
+      height: 200px;
+      width: 15px;
+      position: absolute;
+      z-index: -1;
+      box-shadow: 0 0 15px #00e6ff inset;
+    }
+
+    section aside:nth-child(1) {
+      left: 5px;
+      top: 20px;
+    }
+
+    section aside:nth-child(2) {
+      right: 5px;
+      top: 20px;
+    }
+
+    section article {
+      width: 100%;
+      height: 50px;
+      background: #151d2f;
+      margin: 10px auto;
+      position: relative;
+      box-shadow: 0 0 10px #00e6ff, 0 0 25px #0088ff;
+      border-radius: 6px;
+    }
+
+    section article span {
+      width: 7px;
+      height: 7px;
+      border-radius: 100%;
+      display: block;
+      position: relative;
+      top: 10px;
+      left: 10px;
+      margin: 0 0 15px 0;
+    }
+
+    section article span:nth-child(1) {
+      background: #00ff99;
+      animation: blinker 0.7s linear infinite;
+      box-shadow: 0 0 6px #00ff99, 0 0 12px #00ff99;
+    }
+
+    section article span:nth-child(2) {
+      background: #ffd633;
+      animation: blinker 1.3s linear infinite;
+      box-shadow: 0 0 6px #ffd633, 0 0 12px #ffd633;
+    }
+
+    section article span:nth-child(3) {
+      background: transparent;
+      border: 1px solid #00e6ff;
+      position: absolute;
+      top: 20px;
+      right: 10px;
+      left: inherit;
+      box-shadow: 0 0 5px #00e6ff;
+    }
+
+    section article ul li {
+      width: 10px;
+      height: 30px;
+      background: #445577;
+      position: absolute;
+      display: inline-block;
+      z-index: 1;
+      top: 10px;
+      border-radius: 3px;
+    }
+
+    section article ul li:nth-child(9) {
+      width: 30px;
+      background: #00e6ff;
+      color: #0a0f1f;
+      font-family: monospace;
+      left: 190px;
+      line-height: 27px;
+      text-align: center;
+      animation: pulse 1.5s linear infinite;
+      border-radius: 3px;
+      box-shadow: 0 0 8px #00e6ff, 0 0 15px #00e6ff;
+    }
+
+    @keyframes blinker {
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    @keyframes pulse {
+      from {
+        background-color: #00e6ff;
+        box-shadow: 0 0 10px #00e6ff, 0 0 25px #00e6ff;
+      }
+
+      50% {
+        background-color: #00aaff;
+        box-shadow: 0 0 20px #00aaff, 0 0 40px #00aaff;
+      }
+
+      to {
+        background-color: #00e6ff;
+        box-shadow: 0 0 10px #00e6ff, 0 0 25px #00e6ff;
+      }
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0.3;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Server Running <span></span></h1>
+
+    <section>
+      <aside></aside>
+      <aside></aside>
+
+      <!-- 1 -->
+      <article>
+        <span></span>
+        <span></span>
+        <span></span>
+
+        <ul>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li>0A</li>
+        </ul>
+      </article>
+
+      <!-- 2 -->
+      <article>
+        <span></span>
+        <span></span>
+        <span></span>
+
+        <ul>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li>0B</li>
+        </ul>
+      </article>
+
+      <!-- 3 -->
+      <article>
+        <span></span>
+        <span></span>
+        <span></span>
+
+        <ul>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li>0C</li>
+        </ul>
+      </article>
+
+      <!-- 4 -->
+      <article>
+        <span></span>
+        <span></span>
+        <span></span>
+
+        <ul>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li>0D</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+
+</html>
