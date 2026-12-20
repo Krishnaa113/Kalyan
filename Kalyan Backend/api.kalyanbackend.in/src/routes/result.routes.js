@@ -6,6 +6,7 @@ export default function (app) {
 
     // Public Route
     app.get(`${apiVersion}/results`, ResultController.getResults);
+    // Trustope webhooks: caller must send TRUSTOPE_WEBHOOK_SECRET (x-webhook-key header or ?key=)
     app.post(`${apiVersion}/webhook/trustope-results`, ResultController.receiveTrustopeWebhook);
     // Trustope Market 2 (Disawar / satta) — same payload format as Market 1
     app.post(`${apiVersion}/webhook/trustope-disawar`, ResultController.receiveTrustopeWebhook);

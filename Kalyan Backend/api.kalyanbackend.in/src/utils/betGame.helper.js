@@ -135,6 +135,13 @@ const BET_FIELDS = [
     'closeFullSangam',
 ];
 
+/** True when a bet only fills the field(s) of its own game and session (no open number on a close bet). */
+export const betFieldsMatchSession = (gameName, session, fields) => {
+    const field = resolveBetFieldFromGame(gameName, session);
+    const allowed = isSangamGame(gameName) ? [field, field.replace('open', 'close')] : [field];
+    return Object.keys(fields).every((key) => allowed.includes(key));
+};
+
 export const pickBetFieldsFromBody = (body) => {
     const picked = {};
     if (!body || typeof body !== 'object') return picked;

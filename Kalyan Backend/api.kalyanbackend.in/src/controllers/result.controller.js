@@ -201,43 +201,17 @@ class ResultController {
                 query.status = 'PENDING';
             }
 
-            // Special handling for Disawar/Gali/all satta markets (displayGroup === 'disawar')
-            if (market.displayGroup === 'disawar') {
-                // Parse the close time from market's closeTime
-                let closeTime;
-                if (market.closeTime && market.closeTime.includes(' ')) {
-                    // Format: "2026-03-22 04:30:00" - extract time part
-                    closeTime = market.closeTime.split(' ')[1];
-                } else {
-                    closeTime = market.closeTime || '00:00:00';
-                }
-                
-                // For Disawar market, only include bets that were placed before the close time
-                // AND are either from the same date OR from previous date(s)
-                const resultDate = date;
-                const oneDayBefore = moment(date).subtract(1, 'days').format('YYYY-MM-DD');
-                
-                // Include bets from:
-                // 1. The result date (if it's not today OR if it's today but before close time)
-                // 2. Previous dates (for Disawar, results can affect multiple dates)
-                query.$or = [
-                    { date: resultDate, time: { $lte: closeTime } },
-                    { date: oneDayBefore } // Include all bets from previous date
-                ];
-                
-            } else {
-                // Match bet.date and also pending bets placed on this IST day (legacy UTC date bug).
-                const dayStart = moment(date).utcOffset('+05:30').startOf('day').toDate();
-                const dayEnd = moment(date).utcOffset('+05:30').endOf('day').toDate();
-                query.$or = [
-                    { date },
-                    {
-                        date: { $ne: date },
-                        status: 'PENDING',
-                        createdAt: { $gte: dayStart, $lte: dayEnd },
-                    },
-                ];
-            }
+            // Match bet.date and also pending bets placed on this IST day (legacy UTC date bug).
+            const dayStart = moment(date).utcOffset('+05:30').startOf('day').toDate();
+            const dayEnd = moment(date).utcOffset('+05:30').endOf('day').toDate();
+            query.$or = [
+                { date },
+                {
+                    date: { $ne: date },
+                    status: 'PENDING',
+                    createdAt: { $gte: dayStart, $lte: dayEnd },
+                },
+            ];
 
             const bets = await BetModel.find(query);
 
@@ -561,52 +535,11 @@ class ResultController {
 
             // ── If updating, reset all existing WIN/LOSS bets to PENDING ──
             if (isUpdate) {
-                // Check if this is Disawar/Gali/satta market (displayGroup === 'disawar')
-                if (market.displayGroup === 'disawar') {
-                    // Parse close time from market's closeTime
-                    let closeTime;
-                    if (market.closeTime && market.closeTime.includes(' ')) {
-                        closeTime = market.closeTime.split(' ')[1];
-                    } else {
-                        closeTime = market.closeTime || '00:00:00';
-                    }
-                    
-                    // For Disawar: Reset bets from current date (before close time) AND previous date
-                    const previousDate = moment(date).subtract(1, 'days').format('YYYY-MM-DD');
-                    
-                    // Reset bets from current date (before close time)
-                    await BetModel.updateMany(
-                        { 
-                            marketId, 
-                            date: date, 
-                            time: { $lte: closeTime },
-                            status: { $in: ['WIN', 'LOSS'] } 
-                        },
-                        { $set: { status: 'PENDING', winAmount: 0 } }
-                    );
-                    
-                    // Reset bets from previous date (all bets from previous date)
-                    await BetModel.updateMany(
-                        { 
-                            marketId, 
-                            date: previousDate,
-                            status: { $in: ['WIN', 'LOSS'] } 
-                        },
-                        { $set: { status: 'PENDING', winAmount: 0 } }
-                    );
-                    
-                    console.log(`[ManualDeclare] Reset Disawar bets to PENDING for market ${marketId}`);
-                    console.log(`[ManualDeclare] - Date ${date} (time <= ${closeTime})`);
-                    console.log(`[ManualDeclare] - Previous date ${previousDate} (all bets)`);
-                    
-                } else {
-                    // For other markets: simple date-based reset
-                    await BetModel.updateMany(
-                        { marketId, date, status: { $in: ['WIN', 'LOSS'] } },
-                        { $set: { status: 'PENDING', winAmount: 0 } }
-                    );
-                    console.log(`[ManualDeclare] Reset bets to PENDING for market ${marketId} on ${date}`);
-                }
+                await BetModel.updateMany(
+                    { marketId, date, status: { $in: ['WIN', 'LOSS'] } },
+                    { $set: { status: 'PENDING', winAmount: 0 } }
+                );
+                console.log(`[ManualDeclare] Reset bets to PENDING for market ${marketId} on ${date}`);
             }
 
             // Helper to safely split and get part by index (handles "open-close" format)
@@ -752,41 +685,10 @@ class ResultController {
             }
 
             // Reset all WIN/LOSS bets to PENDING for this market and date
-            if (market.displayGroup === 'disawar') {
-                // Disawar special handling
-                let closeTime;
-                if (market.closeTime && market.closeTime.includes(' ')) {
-                    closeTime = market.closeTime.split(' ')[1];
-                } else {
-                    closeTime = market.closeTime || '00:00:00';
-                }
-                
-                const previousDate = moment(date).subtract(1, 'days').format('YYYY-MM-DD');
-                
-                await BetModel.updateMany(
-                    { 
-                        marketId, 
-                        date: date, 
-                        time: { $lte: closeTime },
-                        status: { $in: ['WIN', 'LOSS'] } 
-                    },
-                    { $set: { status: 'PENDING', winAmount: 0 } }
-                );
-                
-                await BetModel.updateMany(
-                    { 
-                        marketId, 
-                        date: previousDate,
-                        status: { $in: ['WIN', 'LOSS'] } 
-                    },
-                    { $set: { status: 'PENDING', winAmount: 0 } }
-                );
-            } else {
-                await BetModel.updateMany(
-                    { marketId, date, status: { $in: ['WIN', 'LOSS'] } },
-                    { $set: { status: 'PENDING', winAmount: 0 } }
-                );
-            }
+            await BetModel.updateMany(
+                { marketId, date, status: { $in: ['WIN', 'LOSS'] } },
+                { $set: { status: 'PENDING', winAmount: 0 } }
+            );
 
             // Re-calculate winners for all sessions
             await ResultController.settleAllSessionsForResult(market._id, date, result, { forceRecalculate: true });
@@ -805,8 +707,12 @@ class ResultController {
         }
     }
 
-    // ================= TRUSTOPE WEBHOOK (PUBLIC) =================
+    // ================= TRUSTOPE WEBHOOK (needs TRUSTOPE_WEBHOOK_SECRET; off when unset) =================
     static async receiveTrustopeWebhook(req, res) {
+        const secret = process.env.TRUSTOPE_WEBHOOK_SECRET;
+        if (!secret || (req.headers['x-webhook-key'] || req.query.key) !== secret) {
+            return res.status(403).json({ success: false, message: 'Access denied' });
+        }
         try {
             const ResultService = (await import('../services/result.service.js')).default;
             const result = await ResultService.applyTrustopePayload(req.body || {});

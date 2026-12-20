@@ -15,6 +15,7 @@ import {
 } from '../utils/marketBetting.helper.js';
 import {
     extractBetFields,
+    betFieldsMatchSession,
     pickBetFieldsFromBody,
     validateBetNumberForGame,
     isHalfSangamGame,
@@ -219,6 +220,10 @@ class BetController {
             const resolvedSession = isSangam
                 ? 'open'
                 : (betSession === 'close' || betSession === 'open' ? betSession : inferredSession);
+
+            if (!betFieldsMatchSession(game.name, resolvedSession, betFields)) {
+                return res.status(400).json({ success: false, message: 'Bet number does not match the selected game and session.' });
+            }
 
             // Starline declares one result per draw, so close bets could never be settled.
             if (getMarketRateGroup(market) === 'starline' && resolvedSession === 'close') {
