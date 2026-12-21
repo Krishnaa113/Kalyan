@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "maha-matka",
+  "private_key_id": "3c0e1593901600e17ace944679caed233a75bb56",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDLDLZt/IMxuJrm\n45ggtpaaErzxQVhvMyHVZy+S6G4YY4o/Gv1o70TthgvgMuqSVVBeQFxJ1InAQoMD\nm7J3VhFxK8qvR2P2tvx6K+RsK7rpcFJYoVnGhPEhykSrv485MK2ynBFU43/p09iQ\nWF0GETMWUTW3g8qt4AMjiEIh3h0IU4Cfxuh+wMOAgnf1Womkg8EmASaCW0+eike9\npHn/gyXNgVPejr6Sn6+JPb/M1HERgiz9v0nBv9EJvgiUcPhpGtah1eEixl7/5f1a\noqlaYjPyrbMcCFzHdbSgzBST7jPV5R5B8feFlAmTATlr3+FJ8CWm6+4Y8bgVuBdo\nDo57q+DFAgMBAAECggEAC02tiNk/cxt5bBRhb04a0NWYNRSpLU+QY5vh7HC0qEuU\n8kcOB7MXiDgnyGxX3fDn5MdPxpW8BrrtJjHwW8UBJZFa2tUY6IQZRrJ+KH4VYqdr\nvh6wARAniEpaoPZXV8dbnroiG4f/9+62JfBKsBVxsvKvEISYBNlCniNuDbVFXSWH\ncSQMQpXcqtuB7kapNxrc4NQyNoVAjRD5x+iFVBuy9BYB3P/DD8XQd2j3tgOdrOBd\n6dOGrS3Up7vp0mGd4/6j2G2C3WvmcQdYadW4DrMpdEmT7ylQaSiyjJI9XgAnEiaY\nRPBI3X+dQWU/xJjnvtYzpLjeDg64NRqzUyUnBsOcIQKBgQDyEmyOU6psnd2MNXEt\nwTeZhHNvO1M89oqNt7yY2FI5wipKOEwqmdbK8NLkKQGBnMysMeUMInSv6Ms+KOuY\njnMmAqKfrbLrUjdw2rbVDUioPD1Krfzjdh0PB+Ch83JrejpOVAj6drXk2gSNSL3R\nWaqwgFjJPpHPGVVe30P18cd+fQKBgQDWu4NfeuhcZs6Xv8bHJV4qgZkakClr6Yvv\nYhA1x5J53vj3zXzKaKqQKpKKsIZnGzeWfQWX4Vtrlc9i8mDkDnMHELto66Gfuef8\nehCDChirZcQOp7rPPdrmrAVAOonJvXuhENa8JMAO5jvoGIOAw9un42MeAU+Wwpig\nmBn95FeV6QKBgEjLeZGjX1CieIk9WPelbw7fYcdFU9a1XR0Y78IW60MrPIRtQZpe\nANWubfzmx+kuOe5eYr6vbd+oZdYfgBm0XLRFfpn+JhvV8Y4id3DCOeM9mkDm6XGN\nh1eJyudoyjO/4eDELJ8FK9XSKiRCh7J5AHdrYUfDZR2eRKnvAgTn3FIRAoGAazAK\n8fxeRNGkyqcWSI5kpP8wN8xCgPWBvqrKwK2wdllRGhFe+4KnsXMu10AqtwklBF/A\nDQKXKesMLK4ko3J7BMnbYxJMCXk5ThR4bZD6o4QXC+G6JH0R6hdwP5F4+lU1gz7u\nkdgebtGKkd66teoOmY2uCmpJGk5k9bU3ND9pYRECgYAx9rfHF429T5/K/ADv3olU\njXuQNJFzh7DoPPDD8UAHoIPrl3MtPphiQExWPiFN8PEtNt0N1LijX9NzKT133IQb\nk5MpsqAw+GKNg4nVNwS/CVUb8+hzDHFEoURs07QOtPMDgwDEDBLI8GDivO7A1ahM\nbr8wj172BgL0f68FlUxhtw==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@maha-matka.iam.gserviceaccount.com",
+  "client_id": "113147356983672621899",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40maha-matka.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
